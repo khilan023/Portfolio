@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Khilan Kaneriya — AI & Machine Learning Portfolio
 
 An editorial, asymmetrical grid-based personal portfolio built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
@@ -42,3 +43,6 @@ npm run preview
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
 4. Click **Deploy**.
+=======
+# Portfolio
+>>>>>>> 888ed696414a3ac43809329503ca1b51606fde2a
