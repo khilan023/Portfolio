@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #16070d;
+    color: #f8f3f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #16070d;
+    color: #f8f3f0;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: #c45a37;
+    color: #f8f3f0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d86e43;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Reference-inspired atmospheric wine, crimson & burnt-orange surfaces */
+  .surface-hero-left {
+    background:
+      radial-gradient(ellipse 90% 75% at 15% 18%, rgba(141, 24, 56, 0.45) 0%, rgba(74, 16, 37, 0.25) 42%, transparent 72%),
+      radial-gradient(ellipse 65% 55% at 88% 72%, rgba(110, 18, 42, 0.35) 0%, transparent 70%),
+      linear-gradient(155deg, #3c1020 0%, #250d17 48%, #18070d 100%);
+  }
+
+  .surface-crimson-panel {
+    background:
+      radial-gradient(circle at 80% 10%, rgba(196, 90, 55, 0.28) 0%, transparent 55%),
+      linear-gradient(170deg, #8d1838 0%, #5e1329 55%, #3f0e1f 100%);
+  }
+
+  .surface-ember-panel {
+    background:
+      radial-gradient(circle at 88% 12%, rgba(232, 134, 86, 0.52) 0%, transparent 52%),
+      linear-gradient(165deg, #c85c37 0%, #9b332f 56%, #591627 100%);
+  }
+
+  .surface-wine-deep {
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 0%, rgba(122, 22, 49, 0.32) 0%, transparent 70%),
+      linear-gradient(180deg, #310e1c 0%, #220a13 100%);
+  }
+
+  .surface-contact-banner {
+    background:
+      radial-gradient(ellipse 70% 90% at 92% 20%, rgba(216, 110, 67, 0.48) 0%, transparent 58%),
+      radial-gradient(ellipse 60% 80% at 15% 85%, rgba(141, 24, 56, 0.55) 0%, transparent 65%),
+      linear-gradient(125deg, #3a101f 0%, #5c1429 45%, #a83c2f 100%);
+  }
+
+  .surface-header-glow {
+    background:
+      radial-gradient(ellipse 55% 240% at 88% 0%, rgba(216, 110, 67, 0.46) 0%, rgba(141, 24, 56, 0.28) 42%, transparent 75%),
+      linear-gradient(90deg, rgba(58, 16, 31, 0.94) 0%, rgba(74, 16, 37, 0.92) 55%, rgba(92, 29, 36, 0.92) 100%);
+  }
+
+  .portrait-plate-bg {
+    background:
+      radial-gradient(circle at 50% 34%, rgba(214, 198, 200, 0.22) 0%, rgba(141, 24, 56, 0.14) 38%, rgba(26, 9, 16, 0.92) 85%),
+      linear-gradient(180deg, #5d494f 0%, #3a1d26 52%, #7d2536 100%);
+  }
+
+  /* Architectural film grain overlay (subtle, tactile editorial print finish) */
+  .editorial-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Animated editorial underline */
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, #f8f3f0 0%, #d86e43 100%);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* Hairline panel border helper */
+  .border-editorial {
+    border-color: rgba(248, 243, 240, 0.14);
+  }
+}
+
+/* Smooth reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
